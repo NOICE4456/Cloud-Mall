@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.rs.mapper.BalanceMapper">
+
+    <select id="getBalance" resultType="com.rs.model.mall.UserBalance">
+        select *
+        from user_balance
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insertBalance" useGeneratedKeys="true" keyProperty="id">
+        insert into user_balance (user_id, balance, total_recharge, total_spend, create_time, create_by, update_time, update_by)
+        values (#{userId}, #{balance}, #{totalRecharge}, #{totalSpend}, now(), #{createBy}, now(), #{updateBy})
+    </insert>
+
+    <update id="addBalance">
+        update user_balance
+        set balance         = balance + #{amount},
+            total_recharge  = total_recharge + #{amount},
+            update_time     = now()
+        where user_id = #{userId}
+    </update>
+
+    <update id="deductBalance">
+        update user_balance
+        set balance      = balance - #{amount},
+            total_spend  = total_spend + #{amount},
+            update_time  = now()
+        where user_id = #{userId}
+          and balance >= #{amount}
+    </update>
+
+    <insert id="addDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into balance_detail (user_id, type, amount, balance_after, comment, order_no, create_time, create_by, update_time, update_by)
+        values (#{userId}, #{type}, #{amount}, #{balanceAfter}, #{comment}, #{orderNo}, now(), #{createBy}, now(), #{updateBy})
+    </insert>
+
+    <select id="queryDetailList" resultType="com.rs.model.mall.BalanceDetail">
+        select *
+        from balance_detail
+        where user_id = #{userId}
+        <if test="type != null">
+            and type = #{type}
+        </if>
+        order by create_time desc, id desc
+    </select>
+</mapper>

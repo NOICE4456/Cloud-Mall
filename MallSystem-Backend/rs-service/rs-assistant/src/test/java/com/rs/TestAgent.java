@@ -43,7 +43,7 @@ public class TestAgent {
     public void test() {
         AgentConfig config = new AgentConfig();
         config.setModel(model);
-        config.setSystemMessage("你是一个铁路系统的智能客服");
+        config.setSystemMessage("你是 Cloud-Mall 云商城的智能客服");
         Agent agent = agentFactory.creatAgent(config);
         Flux<String> chat = agent.chat("1", "我是谁");
         chat.doOnNext(System.out::print)

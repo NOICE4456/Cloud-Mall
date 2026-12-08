@@ -21,7 +21,7 @@ public class ChatSessionResDTO {
     /**
      * 会话标题
      */
-    @Schema(description = "会话标题", example = "关于购票的咨询")
+    @Schema(description = "会话标题", example = "关于抢购的咨询")
     private String title;
 
     /**

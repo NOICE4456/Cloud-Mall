@@ -9,16 +9,16 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 @RequiredArgsConstructor
-public class RailwayAgentConfig {
+public class MallAgentConfig {
 
     private final StreamingChatModel model;
 
     private final AgentFactory agentFactory;
 
-    @Bean("railwayAgent")
+    @Bean("mallAgent")
     public Agent agent() {
         AgentConfig agentConfig = new AgentConfig();
-        agentConfig.setSystemMessage(SystemMessage.RAILWAY_AGENT_SYSTEM_MESSAGE);
+        agentConfig.setSystemMessage(SystemMessage.MALL_AGENT_SYSTEM_MESSAGE);
         agentConfig.setModel(model);
         return agentFactory.creatAgent(agentConfig);
     }

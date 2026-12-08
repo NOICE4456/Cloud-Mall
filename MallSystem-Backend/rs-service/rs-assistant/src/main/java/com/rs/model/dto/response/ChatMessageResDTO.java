@@ -27,7 +27,7 @@ public class ChatMessageResDTO {
     /**
      * 消息内容
      */
-    @Schema(description = "消息内容", example = "我想查询明天北京到上海的车票")
+    @Schema(description = "消息内容", example = "我想购买这个商品")
     private String content;
 
     /**

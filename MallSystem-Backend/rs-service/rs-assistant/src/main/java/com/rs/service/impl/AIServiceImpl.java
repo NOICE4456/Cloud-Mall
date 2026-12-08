@@ -13,7 +13,7 @@ import reactor.core.publisher.Flux;
 public class AIServiceImpl implements AIService {
 
     @Autowired
-    @Qualifier("railwayAgent")
+    @Qualifier("mallAgent")
     private Agent agent;
 
     @Override
